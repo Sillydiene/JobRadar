@@ -22,6 +22,11 @@ namespace JobRadar.Data
             // Clé composée de la table de liaison
             modelBuilder.Entity<JobOfferSkill>()
                 .HasKey(jos => new { jos.JobOfferId, jos.SkillId });
+
+            modelBuilder.Entity<JobSource>().HasData(DemoData.Sources);
+            modelBuilder.Entity<Skill>().HasData(DemoData.Skills);
+            modelBuilder.Entity<JobOffer>().HasData(DemoData.Offers);
+            modelBuilder.Entity<JobOfferSkill>().HasData(DemoData.OfferSkills);
         }
     }
 }

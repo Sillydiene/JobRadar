@@ -74,6 +74,113 @@ namespace JobRadar.Migrations
                     b.HasIndex("JobSourceId");
 
                     b.ToTable("JobOffers");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CompanyName = "TechNova",
+                            ContractType = "Temps plein",
+                            Deadline = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Rejoignez notre équipe pour développer des applications web en C# et ASP.NET Core.",
+                            JobSourceId = 1,
+                            Location = "Montréal",
+                            OriginalUrl = "https://exemple.com/offres/1",
+                            PublishedDate = new DateTime(2026, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Salary = 62000m,
+                            Title = "Développeur C# junior"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CompanyName = "WebAtelier",
+                            ContractType = "CDI",
+                            Description = "Conception de sites web complets, du serveur à l'interface.",
+                            JobSourceId = 2,
+                            Location = "Québec",
+                            OriginalUrl = "https://exemple.com/offres/2",
+                            PublishedDate = new DateTime(2026, 11, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Salary = 72000m,
+                            Title = "Développeur web full stack"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CompanyName = "CloudBec",
+                            ContractType = "Stage",
+                            Deadline = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Stage de fin d'études avec encadrement par une équipe expérimentée.",
+                            JobSourceId = 1,
+                            Location = "Sherbrooke",
+                            OriginalUrl = "https://exemple.com/offres/3",
+                            PublishedDate = new DateTime(2026, 11, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Title = "Stagiaire en développement .NET"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CompanyName = "DataPulse",
+                            ContractType = "Temps plein",
+                            Description = "Analyse de grands jeux de données et production de rapports.",
+                            JobSourceId = 3,
+                            Location = "Laval",
+                            OriginalUrl = "https://exemple.com/offres/4",
+                            PublishedDate = new DateTime(2026, 11, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Salary = 68000m,
+                            Title = "Analyste de données"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CompanyName = "Pixel Studio",
+                            ContractType = "Contrat",
+                            Deadline = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Création d'interfaces modernes et responsives.",
+                            JobSourceId = 2,
+                            Location = "Montréal",
+                            OriginalUrl = "https://exemple.com/offres/5",
+                            PublishedDate = new DateTime(2026, 11, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Salary = 55000m,
+                            Title = "Développeur front-end"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CompanyName = "TechNova",
+                            ContractType = "CDI",
+                            Description = "Gestion, optimisation et sauvegarde de bases SQL Server.",
+                            JobSourceId = 3,
+                            Location = "Gatineau",
+                            OriginalUrl = "https://exemple.com/offres/6",
+                            PublishedDate = new DateTime(2026, 11, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Salary = 78000m,
+                            Title = "Administrateur de base de données"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CompanyName = "DataPulse",
+                            ContractType = "Temps partiel",
+                            Description = "Scripts d'automatisation et traitement de données.",
+                            JobSourceId = 1,
+                            Location = "Québec",
+                            OriginalUrl = "https://exemple.com/offres/7",
+                            PublishedDate = new DateTime(2026, 11, 13, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Title = "Développeur Python"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CompanyName = "CloudBec",
+                            ContractType = "CDI",
+                            Description = "Développement d'API et d'applications MVC hébergées sur Azure.",
+                            JobSourceId = 2,
+                            Location = "Montréal",
+                            OriginalUrl = "https://exemple.com/offres/8",
+                            PublishedDate = new DateTime(2026, 11, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Salary = 85000m,
+                            Title = "Développeur ASP.NET Core intermédiaire"
+                        });
                 });
 
             modelBuilder.Entity("JobRadar.Models.JobOfferSkill", b =>
@@ -89,6 +196,133 @@ namespace JobRadar.Migrations
                     b.HasIndex("SkillId");
 
                     b.ToTable("JobOfferSkills");
+
+                    b.HasData(
+                        new
+                        {
+                            JobOfferId = 1,
+                            SkillId = 1
+                        },
+                        new
+                        {
+                            JobOfferId = 1,
+                            SkillId = 2
+                        },
+                        new
+                        {
+                            JobOfferId = 1,
+                            SkillId = 3
+                        },
+                        new
+                        {
+                            JobOfferId = 1,
+                            SkillId = 5
+                        },
+                        new
+                        {
+                            JobOfferId = 2,
+                            SkillId = 2
+                        },
+                        new
+                        {
+                            JobOfferId = 2,
+                            SkillId = 4
+                        },
+                        new
+                        {
+                            JobOfferId = 2,
+                            SkillId = 6
+                        },
+                        new
+                        {
+                            JobOfferId = 2,
+                            SkillId = 10
+                        },
+                        new
+                        {
+                            JobOfferId = 3,
+                            SkillId = 1
+                        },
+                        new
+                        {
+                            JobOfferId = 3,
+                            SkillId = 2
+                        },
+                        new
+                        {
+                            JobOfferId = 3,
+                            SkillId = 7
+                        },
+                        new
+                        {
+                            JobOfferId = 4,
+                            SkillId = 3
+                        },
+                        new
+                        {
+                            JobOfferId = 4,
+                            SkillId = 8
+                        },
+                        new
+                        {
+                            JobOfferId = 5,
+                            SkillId = 4
+                        },
+                        new
+                        {
+                            JobOfferId = 5,
+                            SkillId = 6
+                        },
+                        new
+                        {
+                            JobOfferId = 5,
+                            SkillId = 10
+                        },
+                        new
+                        {
+                            JobOfferId = 6,
+                            SkillId = 3
+                        },
+                        new
+                        {
+                            JobOfferId = 6,
+                            SkillId = 9
+                        },
+                        new
+                        {
+                            JobOfferId = 7,
+                            SkillId = 5
+                        },
+                        new
+                        {
+                            JobOfferId = 7,
+                            SkillId = 8
+                        },
+                        new
+                        {
+                            JobOfferId = 8,
+                            SkillId = 1
+                        },
+                        new
+                        {
+                            JobOfferId = 8,
+                            SkillId = 2
+                        },
+                        new
+                        {
+                            JobOfferId = 8,
+                            SkillId = 3
+                        },
+                        new
+                        {
+                            JobOfferId = 8,
+                            SkillId = 7
+                        },
+                        new
+                        {
+                            JobOfferId = 8,
+                            SkillId = 9
+                        });
                 });
 
             modelBuilder.Entity("JobRadar.Models.JobSource", b =>
@@ -114,6 +348,29 @@ namespace JobRadar.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("JobSources");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            BaseUrl = "https://exemple.com/guichet",
+                            IsActive = true,
+                            Name = "Guichet-Emplois"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            BaseUrl = "https://exemple.com/carrieres",
+                            IsActive = true,
+                            Name = "Site entreprise"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            BaseUrl = "https://exemple.com/tech",
+                            IsActive = true,
+                            Name = "Portail spécialisé"
+                        });
                 });
 
             modelBuilder.Entity("JobRadar.Models.Skill", b =>
@@ -132,6 +389,58 @@ namespace JobRadar.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Skills");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "C#"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "ASP.NET Core"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "SQL"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "JavaScript"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "Git"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Name = "HTML/CSS"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Name = "Entity Framework"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Name = "Python"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Name = "Azure"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Name = "React"
+                        });
                 });
 
             modelBuilder.Entity("JobRadar.Models.JobOffer", b =>
