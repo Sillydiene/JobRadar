@@ -1,9 +1,10 @@
 ﻿using JobRadar.Models;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 
 namespace JobRadar.Data
 {
-    public class ApplicationDbContext : DbContext
+    public class ApplicationDbContext : IdentityDbContext
     {
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
             : base(options)
@@ -14,6 +15,8 @@ namespace JobRadar.Data
         public DbSet<JobOffer> JobOffers { get; set; }
         public DbSet<Skill> Skills { get; set; }
         public DbSet<JobOfferSkill> JobOfferSkills { get; set; }
+        public DbSet<UserProfile> UserProfiles { get; set; }
+        public DbSet<UserSkill> UserSkills { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -27,6 +30,8 @@ namespace JobRadar.Data
             modelBuilder.Entity<Skill>().HasData(DemoData.Skills);
             modelBuilder.Entity<JobOffer>().HasData(DemoData.Offers);
             modelBuilder.Entity<JobOfferSkill>().HasData(DemoData.OfferSkills);
+            modelBuilder.Entity<UserSkill>().HasKey(us => new { us.UserProfileId, us.SkillId });
+            modelBuilder.Entity<UserProfile>().HasIndex(p => p.UserId).IsUnique();
         }
     }
 }
