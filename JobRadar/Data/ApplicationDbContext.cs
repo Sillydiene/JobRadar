@@ -1,0 +1,32 @@
+﻿using JobRadar.Models;
+using Microsoft.EntityFrameworkCore;
+
+namespace JobRadar.Data
+{
+    public class ApplicationDbContext : DbContext
+    {
+        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
+            : base(options)
+        {
+        }
+
+        public DbSet<JobSource> JobSources { get; set; }
+        public DbSet<JobOffer> JobOffers { get; set; }
+        public DbSet<Skill> Skills { get; set; }
+        public DbSet<JobOfferSkill> JobOfferSkills { get; set; }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            // Clé composée de la table de liaison
+            modelBuilder.Entity<JobOfferSkill>()
+                .HasKey(jos => new { jos.JobOfferId, jos.SkillId });
+
+            modelBuilder.Entity<JobSource>().HasData(DemoData.Sources);
+            modelBuilder.Entity<Skill>().HasData(DemoData.Skills);
+            modelBuilder.Entity<JobOffer>().HasData(DemoData.Offers);
+            modelBuilder.Entity<JobOfferSkill>().HasData(DemoData.OfferSkills);
+        }
+    }
+}
