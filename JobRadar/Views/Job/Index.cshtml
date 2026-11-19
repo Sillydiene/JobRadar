@@ -1,0 +1,83 @@
+﻿@{
+    ViewData["Title"] = "Offres d'emploi";
+}
+
+<h1 class="mb-4">Offres d'emploi</h1>
+
+<div class="row row-cols-1 row-cols-md-2 g-3">
+
+    <!-- Première offre -->
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Développeur C# junior</h5>
+                <h6 class="card-subtitle mb-2 text-muted">
+                    TechNova – Montréal
+                </h6>
+                <p class="card-text">
+                    Applications web en C# et ASP.NET Core.
+                </p>
+                <span class="badge bg-secondary">Temps plein</span>
+                <span class="badge bg-success">62 000 $</span>
+            </div>
+            <div class="card-footer">
+                <a class="btn btn-sm btn-primary"
+                   asp-controller="Job"
+                   asp-action="Details"
+                   asp-route-id="1">
+                    Voir le détail
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Deuxième offre -->
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Développeur web full stack</h5>
+                <h6 class="card-subtitle mb-2 text-muted">
+                    WebAtelier – Québec
+                </h6>
+                <p class="card-text">
+                    Sites web complets, du serveur à l'interface.
+                </p>
+                <span class="badge bg-secondary">CDI</span>
+                <span class="badge bg-success">72 000 $</span>
+            </div>
+            <div class="card-footer">
+                <a class="btn btn-sm btn-primary"
+                   asp-controller="Job"
+                   asp-action="Details"
+                   asp-route-id="2">
+                    Voir le détail
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Troisième offre -->
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Stagiaire en développement .NET</h5>
+                <h6 class="card-subtitle mb-2 text-muted">
+                    CloudBec – Sherbrooke
+                </h6>
+                <p class="card-text">
+                    Stage de fin d'études avec encadrement.
+                </p>
+                <span class="badge bg-secondary">Stage</span>
+            </div>
+            <div class="card-footer">
+                <a class="btn btn-sm btn-primary"
+                   asp-controller="Job"
+                   asp-action="Details"
+                   asp-route-id="3">
+                    Voir le détail
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
