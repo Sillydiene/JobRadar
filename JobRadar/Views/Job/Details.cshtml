@@ -1,4 +1,6 @@
-﻿@{
+﻿@model JobRadar.Models.JobOffer
+
+@{
     ViewData["Title"] = "Détail de l'offre";
 }
 
@@ -7,37 +9,95 @@
     Retour aux offres
 </a>
 
-<h1>Développeur C# junior</h1>
+<h1 class="mb-2">@Model.Title</h1>
 
 <p class="text-muted">
-    TechNova – Montréal – offre nº @ViewData["Id"]
+    @Model.CompanyName
+    – @(Model.Location ?? "Lieu non précisé")
+    – Offre nº @Model.Id
 </p>
 
-<div class="mb-3">
-    <span class="badge bg-secondary">Temps plein</span>
-    <span class="badge bg-success">62 000 $</span>
+<div class="mb-4">
+    <span class="badge bg-secondary">
+        @(Model.ContractType ?? "Type non précisé")
+    </span>
+
+    @if (Model.Salary.HasValue)
+    {
+        <span class="badge bg-success">
+            @Model.Salary.Value.ToString("N0") $
+        </span>
+    }
+    else
+    {
+        <span class="badge bg-light text-dark">
+            Salaire non précisé
+        </span>
+    }
 </div>
 
-<h5>Description</h5>
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
 
-<p>
-    Rejoignez notre équipe pour développer des applications web en C# et ASP.NET Core.
-</p>
+        <h5>Description</h5>
 
-<h5>Compétences demandées</h5>
+        <p>
+            @Model.Description
+        </p>
 
-<span class="badge text-bg-primary">C#</span>
-<span class="badge text-bg-primary">ASP.NET Core</span>
-<span class="badge text-bg-primary">SQL</span>
-<span class="badge text-bg-primary">Git</span>
+        <hr />
+
+        <h5>Compétences demandées</h5>
+
+        @if (Model.JobOfferSkills != null && Model.JobOfferSkills.Any())
+        {
+            @foreach (var item in Model.JobOfferSkills)
+            {
+                <span class="badge text-bg-primary me-1 mb-1">
+                    @item.Skill?.Name
+                </span>
+            }
+        }
+        else
+        {
+            <p class="text-muted">
+                Aucune compétence précisée.
+            </p>
+        }
+
+        <hr />
+
+        <h5>Informations complémentaires</h5>
+
+        <p>
+            <strong>Date de publication :</strong>
+            @Model.PublishedDate.ToString("dd/MM/yyyy")
+        </p>
+
+        <p>
+            <strong>Date limite :</strong>
+            @(Model.Deadline.HasValue
+                        ? Model.Deadline.Value.ToString("dd/MM/yyyy")
+                        : "Non précisée")
+        </p>
+
+    </div>
+</div>
 
 <div class="mt-4">
-    <a class="btn btn-primary" href="#">
+
+    <a class="btn btn-primary"
+       href="@Model.OriginalUrl"
+       target="_blank"
+       rel="noopener noreferrer">
+        <i class="fa-solid fa-arrow-up-right-from-square"></i>
         Postuler sur le site d'origine
     </a>
 
-    <a class="btn btn-outline-secondary" href="#">
+    <a class="btn btn-outline-secondary"
+       href="#">
         <i class="fa-regular fa-heart"></i>
         Ajouter aux favoris
     </a>
+
 </div>

@@ -1,19 +1,46 @@
 ﻿
+using JobRadar.Data;
+using JobRadar.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace JobRadar.Controllers
 {
     public class JobController : Controller
     {
-        public IActionResult Index()
+        private readonly ApplicationDbContext _context;
+
+        public JobController(ApplicationDbContext context)
         {
-            return View();
+            _context = context;
         }
 
-        public IActionResult Details(int id)
+        // Afficher toutes les offres
+        public async Task<IActionResult> Index()
         {
-            ViewData["Id"] = id;
-            return View();
+            var jobs = await _context.JobOffers
+                .Include(j => j.JobOfferSkills)
+                .ThenInclude(js => js.Skill)
+                .OrderByDescending(j => j.PublishedDate)
+                .ToListAsync();
+
+            return View(jobs);
+        }
+
+        // Afficher le détail d'une offre
+        public async Task<IActionResult> Details(int id)
+        {
+            var job = await _context.JobOffers
+                .Include(j => j.JobOfferSkills)
+                .ThenInclude(js => js.Skill)
+                .FirstOrDefaultAsync(j => j.Id == id);
+
+            if (job == null)
+            {
+                return NotFound();
+            }
+
+            return View(job);
         }
     }
 }
