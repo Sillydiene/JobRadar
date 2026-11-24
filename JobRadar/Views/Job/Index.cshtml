@@ -1,83 +1,103 @@
-﻿@{
+﻿
+@model IEnumerable<JobRadar.Models.JobOffer>
+
+@{
     ViewData["Title"] = "Offres d'emploi";
 }
 
 <h1 class="mb-4">Offres d'emploi</h1>
 
-<div class="row row-cols-1 row-cols-md-2 g-3">
+<div class="table-responsive">
 
-    <!-- Première offre -->
-    <div class="col">
-        <div class="card h-100">
-            <div class="card-body">
-                <h5 class="card-title">Développeur C# junior</h5>
-                <h6 class="card-subtitle mb-2 text-muted">
-                    TechNova – Montréal
-                </h6>
-                <p class="card-text">
-                    Applications web en C# et ASP.NET Core.
-                </p>
-                <span class="badge bg-secondary">Temps plein</span>
-                <span class="badge bg-success">62 000 $</span>
-            </div>
-            <div class="card-footer">
-                <a class="btn btn-sm btn-primary"
-                   asp-controller="Job"
-                   asp-action="Details"
-                   asp-route-id="1">
-                    Voir le détail
-                </a>
-            </div>
-        </div>
-    </div>
+    <table id="jobsTable" class="table table-striped table-hover">
 
-    <!-- Deuxième offre -->
-    <div class="col">
-        <div class="card h-100">
-            <div class="card-body">
-                <h5 class="card-title">Développeur web full stack</h5>
-                <h6 class="card-subtitle mb-2 text-muted">
-                    WebAtelier – Québec
-                </h6>
-                <p class="card-text">
-                    Sites web complets, du serveur à l'interface.
-                </p>
-                <span class="badge bg-secondary">CDI</span>
-                <span class="badge bg-success">72 000 $</span>
-            </div>
-            <div class="card-footer">
-                <a class="btn btn-sm btn-primary"
-                   asp-controller="Job"
-                   asp-action="Details"
-                   asp-route-id="2">
-                    Voir le détail
-                </a>
-            </div>
-        </div>
-    </div>
+        <thead class="table-dark">
+            <tr>
+                <th>Titre</th>
+                <th>Entreprise</th>
+                <th>Lieu</th>
+                <th>Type de contrat</th>
+                <th>Salaire</th>
+                <th>Date de publication</th>
+                <th>Action</th>
+            </tr>
+        </thead>
 
-    <!-- Troisième offre -->
-    <div class="col">
-        <div class="card h-100">
-            <div class="card-body">
-                <h5 class="card-title">Stagiaire en développement .NET</h5>
-                <h6 class="card-subtitle mb-2 text-muted">
-                    CloudBec – Sherbrooke
-                </h6>
-                <p class="card-text">
-                    Stage de fin d'études avec encadrement.
-                </p>
-                <span class="badge bg-secondary">Stage</span>
-            </div>
-            <div class="card-footer">
-                <a class="btn btn-sm btn-primary"
-                   asp-controller="Job"
-                   asp-action="Details"
-                   asp-route-id="3">
-                    Voir le détail
-                </a>
-            </div>
-        </div>
-    </div>
+        <tbody>
+
+            @foreach (var job in Model)
+            {
+                <tr>
+
+                    <td>
+                        @job.Title
+                    </td>
+
+                    <td>
+                        @job.CompanyName
+                    </td>
+
+                    <td>
+                        @(job.Location ?? "Lieu non précisé")
+                    </td>
+
+                    <td>
+                        @(job.ContractType ?? "Non précisé")
+                    </td>
+
+                    <td>
+                        @if (job.Salary.HasValue)
+                        {
+                            @job.Salary.Value.ToString("N0") @:$
+                        }
+                        else
+                        {
+                            <span>Non précisé</span>
+                        }
+                    </td>
+
+                    <td>
+                        @job.PublishedDate.ToString("dd/MM/yyyy")
+                    </td>
+
+                    <td>
+                        <a class="btn btn-primary btn-sm"
+                           asp-controller="Job"
+                           asp-action="Details"
+                           asp-route-id="@job.Id">
+                            <i class="fa-solid fa-eye"></i>
+                            Détails
+                        </a>
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+    @section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            new DataTable('#jobsTable', {
+                language: {
+                    search: "Rechercher :",
+                    lengthMenu: "Afficher _MENU_ offres",
+                    info: "Affichage de _START_ à _END_ sur _TOTAL_ offres",
+                    infoEmpty: "Aucune offre à afficher",
+                    zeroRecords: "Aucune offre correspondante",
+                    paginate: {
+                        first: "Premier",
+                        last: "Dernier",
+                        next: "Suivant",
+                        previous: "Précédent"
+                    }
+                }
+            });
+
+        });
+    </script>
+}
 
 </div>
