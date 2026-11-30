@@ -2,52 +2,103 @@
     ViewData["Title"] = "Accueil";
 }
 
-<div class="container mt-5">
+<div class="home-page">
+    <section class="home-hero">
+        <div class="container">
 
-    <div class="text-center mb-5">
-        <h1 class="display-4 fw-bold">
-            Trouvez votre prochain emploi avec JobRadar
-        </h1>
+            <!-- Présentation -->
+            <div class="hero-content">
+                <span class="hero-badge">
+                    <i class="fa-solid fa-briefcase me-2"></i>
+                    Votre prochain emploi commence ici
+                </span>
 
-        <p class="lead mt-3">
-            Découvrez des offres d'emploi qui correspondent à vos compétences
-            et à vos objectifs professionnels.
-        </p>
-    </div>
+                <h1>
+                    Trouvez votre prochain emploi avec
+                    <span>JobRadar</span>
+                </h1>
 
-    <div class="card shadow p-4">
-        <h4 class="mb-3">Rechercher une offre d'emploi</h4>
+                <p>
+                    Découvrez des offres d'emploi qui correspondent à vos compétences
+                    et à vos objectifs professionnels.
+                </p>
+            </div>
 
-        <form asp-controller="Job" asp-action="Index" method="get">
+            <!-- Formulaire de recherche -->
+            <div class="search-card">
+                <h4>
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    Rechercher une offre d'emploi
+                </h4>
 
-            <div class="row">
+                <form asp-controller="Job" asp-action="Index" method="get">
+                    <div class="row g-3 align-items-end">
 
-                <div class="col-md-5 mb-3">
-                    <label class="form-label">Mot-clé</label>
-                    <input type="text"
-                           name="keyword"
-                           class="form-control"
-                           placeholder="Ex. Développeur, Analyste..." />
+                        <div class="col-lg-5">
+                            <label for="keyword" class="form-label">Mot-clé</label>
+
+                            <div class="search-input">
+                                <i class="fa-solid fa-briefcase"></i>
+                                <input id="keyword"
+                                       type="text"
+                                       name="keyword"
+                                       class="form-control"
+                                       placeholder="Ex. Développeur, Analyste..." />
+                            </div>
+                        </div>
+
+                        <div class="col-lg-5">
+                            <label for="location" class="form-label">Ville ou région</label>
+
+                            <div class="search-input">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <input id="location"
+                                       type="text"
+                                       name="location"
+                                       class="form-control"
+                                       placeholder="Ex. Montréal, Québec..." />
+                            </div>
+                        </div>
+
+                        <div class="col-lg-2">
+                            <button type="submit" class="btn search-button w-100">
+                                <i class="fa-solid fa-magnifying-glass me-2"></i>
+                                Rechercher
+                            </button>
+                        </div>
+
+                    </div>
+                </form>
+            </div>
+
+            <!-- Avantages -->
+            <div class="home-benefits">
+
+                <div class="benefit">
+                    <i class="fa-solid fa-bullseye"></i>
+                    <div>
+                        <strong>Offres ciblées</strong>
+                        <span>Recherchez selon vos critères</span>
+                    </div>
                 </div>
 
-                <div class="col-md-5 mb-3">
-                    <label class="form-label">Ville ou région</label>
-                    <input type="text"
-                           name="location"
-                           class="form-control"
-                           placeholder="Ex. Montréal, Québec..." />
+                <div class="benefit">
+                    <i class="fa-solid fa-bolt"></i>
+                    <div>
+                        <strong>Recherche rapide</strong>
+                        <span>Trouvez des offres en quelques secondes</span>
+                    </div>
                 </div>
 
-                <div class="col-md-2 mb-3 d-flex align-items-end">
-                    <button type="submit" class="btn btn-primary w-100">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                        Rechercher
-                    </button>
+                <div class="benefit">
+                    <i class="fa-regular fa-heart"></i>
+                    <div>
+                        <strong>Vos favoris</strong>
+                        <span>Gardez les offres qui vous intéressent</span>
+                    </div>
                 </div>
 
             </div>
-
-        </form>
-    </div>
-
+        </div>
+    </section>
 </div>

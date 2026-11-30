@@ -4,100 +4,129 @@
     ViewData["Title"] = "Détail de l'offre";
 }
 
-<a asp-controller="Job" asp-action="Index" class="btn btn-link ps-0">
-    <i class="fa-solid fa-arrow-left"></i>
-    Retour aux offres
-</a>
+<section class="job-details-page">
+    <div class="container py-4">
 
-<h1 class="mb-2">@Model.Title</h1>
+        <a asp-controller="Job"
+           asp-action="Index"
+           class="btn btn-link job-back-link mb-3">
+            <i class="fa-solid fa-arrow-left me-2"></i>
+            Retour aux offres
+        </a>
 
-<p class="text-muted">
-    @Model.CompanyName
-    – @(Model.Location ?? "Lieu non précisé")
-    – Offre nº @Model.Id
-</p>
+        <div class="job-details-header mb-4">
+            <div class="job-details-heading">
+                <div class="company-icon">
+                    <i class="fa-solid fa-building"></i>
+                </div>
 
-<div class="mb-4">
-    <span class="badge bg-secondary">
-        @(Model.ContractType ?? "Type non précisé")
-    </span>
+                <div>
+                    <h1 class="job-details-title">@Model.Title</h1>
+                    <p class="job-details-company mb-0">
+                        @Model.CompanyName
+                        <span class="mx-1">·</span>
+                        @(Model.Location ?? "Lieu non précisé")
+                        <span class="mx-1">·</span>
+                        Offre nº @Model.Id
+                    </p>
+                </div>
+            </div>
 
-    @if (Model.Salary.HasValue)
-    {
-        <span class="badge bg-success">
-            @Model.Salary.Value.ToString("N0") $
-        </span>
-    }
-    else
-    {
-        <span class="badge bg-light text-dark">
-            Salaire non précisé
-        </span>
-    }
-</div>
-
-<div class="card shadow-sm mb-4">
-    <div class="card-body">
-
-        <h5>Description</h5>
-
-        <p>
-            @Model.Description
-        </p>
-
-        <hr />
-
-        <h5>Compétences demandées</h5>
-
-        @if (Model.JobOfferSkills != null && Model.JobOfferSkills.Any())
-        {
-            @foreach (var item in Model.JobOfferSkills)
-            {
-                <span class="badge text-bg-primary me-1 mb-1">
-                    @item.Skill?.Name
+            <div class="job-details-badges">
+                <span class="badge bg-secondary">
+                    @(Model.ContractType ?? "Type non précisé")
                 </span>
-            }
-        }
-        else
-        {
-            <p class="text-muted">
-                Aucune compétence précisée.
-            </p>
-        }
 
-        <hr />
+                @if (Model.Salary.HasValue)
+                {
+                    <span class="badge bg-success">
+                        @Model.Salary.Value.ToString("N0") $
+                    </span>
+                }
+                else
+                {
+                    <span class="badge bg-light text-dark">
+                        Salaire non précisé
+                    </span>
+                }
+            </div>
+        </div>
 
-        <h5>Informations complémentaires</h5>
+        <div class="job-details-card">
+            <section class="job-details-section">
+                <h2 class="job-details-section-title">
+                    <i class="fa-solid fa-align-left me-2"></i>
+                    Description
+                </h2>
 
-        <p>
-            <strong>Date de publication :</strong>
-            @Model.PublishedDate.ToString("dd/MM/yyyy")
-        </p>
+                <p class="job-details-description">
+                    @(string.IsNullOrWhiteSpace(Model.Description)
+                                        ? "Aucune description précisée."
+                                        : Model.Description)
+                </p>
+            </section>
 
-        <p>
-            <strong>Date limite :</strong>
-            @(Model.Deadline.HasValue
-                        ? Model.Deadline.Value.ToString("dd/MM/yyyy")
-                        : "Non précisée")
-        </p>
+            <section class="job-details-section">
+                <h2 class="job-details-section-title">
+                    <i class="fa-solid fa-code me-2"></i>
+                    Compétences demandées
+                </h2>
+
+                @if (Model.JobOfferSkills != null && Model.JobOfferSkills.Any())
+                {
+                    <div class="job-details-skills">
+                        @foreach (var item in Model.JobOfferSkills)
+                        {
+                            if (item.Skill != null)
+                            {
+                                <span class="skill-tag">@item.Skill.Name</span>
+                            }
+                        }
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted mb-0">
+                        Aucune compétence précisée.
+                    </p>
+                }
+            </section>
+
+            <section class="job-details-section">
+                <h2 class="job-details-section-title">
+                    <i class="fa-solid fa-circle-info me-2"></i>
+                    Informations complémentaires
+                </h2>
+
+                <div class="job-details-info">
+                    <div>
+                        <span class="job-details-info-label">Date de publication</span>
+                        <span>@Model.PublishedDate.ToString("dd/MM/yyyy")</span>
+                    </div>
+
+                    <div>
+                        <span class="job-details-info-label">Date limite</span>
+                        <span>
+                            @(Model.Deadline.HasValue
+                                                        ? Model.Deadline.Value.ToString("dd/MM/yyyy")
+                                                        : "Non précisée")
+                        </span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="job-details-actions">
+            <form asp-controller="Favorite"
+                  asp-action="Add"
+                  asp-route-id="@Model.Id"
+                  method="post">
+                <button type="submit" class="btn btn-outline-danger">
+                    <i class="fa-regular fa-heart me-2"></i>
+                    Ajouter aux favoris
+                </button>
+            </form>
+        </div>
 
     </div>
-</div>
-
-<div class="mt-4">
-
-    <a class="btn btn-primary"
-       href="@Model.OriginalUrl"
-       target="_blank"
-       rel="noopener noreferrer">
-        <i class="fa-solid fa-arrow-up-right-from-square"></i>
-        Postuler sur le site d'origine
-    </a>
-
-    <a class="btn btn-outline-secondary"
-       href="#">
-        <i class="fa-regular fa-heart"></i>
-        Ajouter aux favoris
-    </a>
-
-</div>
+</section>
