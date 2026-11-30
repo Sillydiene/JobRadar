@@ -1,31 +1,459 @@
-html {
-  font-size: 14px;
+/* ===== Page d'accueil JobRadar ===== */
+
+.home-page {
+    min-height: 75vh;
+    padding-bottom: 4rem;
+    background: #f7f7ff;
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+.home-hero {
+    padding: 4rem 0 3rem;
+    background: radial-gradient(circle at 85% 10%, rgba(117, 92, 255, 0.18), transparent 32%), linear-gradient(135deg, #f4f2ff 0%, #ffffff 55%, #eef0ff 100%);
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+.hero-content {
+    max-width: 850px;
+    margin: 0 auto 2.5rem;
+    text-align: center;
 }
 
-html {
-  position: relative;
-  min-height: 100%;
+.hero-badge {
+    display: inline-block;
+    margin-bottom: 1.2rem;
+    padding: 0.55rem 1rem;
+    border-radius: 30px;
+    color: #5141d9;
+    background: #e8e6ff;
+    font-weight: 600;
 }
 
-body {
-  margin-bottom: 60px;
+.hero-content h1 {
+    color: #111b38;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.15;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+    .hero-content h1 span {
+        color: #5141e8;
+    }
+
+.hero-content p {
+    margin-top: 1rem;
+    color: #59627b;
+    font-size: 1.15rem;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.search-card {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem;
+    border: 1px solid #e7e8f4;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 15px 35px rgba(30, 35, 90, 0.12);
+}
+
+    .search-card h4 {
+        margin-bottom: 1.5rem;
+        color: #111b38;
+        font-weight: 700;
+    }
+
+        .search-card h4 i {
+            margin-right: 0.5rem;
+            color: #5141e8;
+        }
+
+    .search-card .form-label {
+        color: #333c58;
+        font-weight: 600;
+    }
+
+.search-input {
+    position: relative;
+}
+
+    .search-input > i {
+        position: absolute;
+        top: 50%;
+        left: 1rem;
+        z-index: 1;
+        color: #68718e;
+        transform: translateY(-50%);
+    }
+
+    .search-input .form-control {
+        min-height: 52px;
+        padding-left: 2.8rem;
+        border: 1px solid #dfe2ef;
+        border-radius: 12px;
+    }
+
+        .search-input .form-control:focus {
+            border-color: #7161f5;
+            box-shadow: 0 0 0 0.2rem rgba(113, 97, 245, 0.15);
+        }
+
+.search-button {
+    min-height: 52px;
+    border: 0;
+    border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(135deg, #7161f5, #4d3be0);
+    font-weight: 600;
+}
+
+    .search-button:hover {
+        color: #fff;
+        background: #4432cf;
+    }
+
+.home-benefits {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1050px;
+    margin: 3rem auto 0;
+}
+
+.benefit {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+    .benefit > i {
+        color: #5141e8;
+        font-size: 2rem;
+    }
+
+    .benefit strong,
+    .benefit span {
+        display: block;
+    }
+
+    .benefit strong {
+        color: #111b38;
+    }
+
+    .benefit span {
+        margin-top: 0.25rem;
+        color: #68718e;
+        font-size: 0.9rem;
+    }
+
+@media (max-width: 767px) {
+    .home-hero {
+        padding-top: 2.5rem;
+    }
+
+    .search-card {
+        padding: 1.25rem;
+    }
+
+    .home-benefits {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        margin-top: 2rem;
+    }
+}
+/* ===== Page Offres ===== */
+
+.jobs-page {
+    min-height: 75vh;
+    background: #f7f7ff;
+}
+
+.jobs-heading h1 {
+    color: #111b38;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+}
+
+    .jobs-heading h1 span {
+        color: #5141e8;
+    }
+
+.jobs-heading p {
+    color: #59627b;
+}
+
+.jobs-search-card {
+    max-width: none;
+}
+
+.jobs-count {
+    color: #111b38;
+    font-weight: 700;
+}
+
+.job-card {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid #e7e8f4;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 6px 18px rgba(30, 35, 90, 0.06);
+}
+
+.job-card-company {
+    display: flex;
+    flex: 0 0 125px;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: #111b38;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.company-icon {
+    display: grid;
+    width: 52px;
+    height: 52px;
+    place-items: center;
+    border-radius: 14px;
+    color: #5141e8;
+    background: #eeecff;
+    font-size: 1.5rem;
+}
+
+.job-card-content {
+    flex: 1;
+    min-width: 0;
+}
+
+    .job-card-content h5 {
+        margin-bottom: 0.65rem;
+        color: #111b38;
+        font-weight: 700;
+    }
+
+.job-card-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.25rem;
+    color: #68718e;
+    font-size: 0.9rem;
+}
+
+    .job-card-details i {
+        margin-right: 0.35rem;
+        color: #626b8a;
+    }
+
+.job-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.8rem;
+}
+
+.skill-tag {
+    padding: 0.25rem 0.7rem;
+    border-radius: 20px;
+    color: #263252;
+    background: #eeefff;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.job-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+    .job-card-actions form {
+        margin: 0;
+    }
+
+    .job-card-actions .btn-outline-primary {
+        border-color: #7161f5;
+        border-radius: 10px;
+        color: #5141e8;
+        white-space: nowrap;
+    }
+
+        .job-card-actions .btn-outline-primary:hover {
+            color: #fff;
+            background: #5141e8;
+        }
+
+.btn-favorite {
+    color: #68718e;
+    border: 0;
+    font-size: 1.3rem;
+}
+
+    .btn-favorite:hover {
+        color: #5141e8;
+    }
+
+.empty-jobs {
+    padding: 3rem 1rem;
+    border: 1px solid #e7e8f4;
+    border-radius: 16px;
+    background: #fff;
+    text-align: center;
+}
+
+    .empty-jobs > i {
+        margin-bottom: 1rem;
+        color: #7161f5;
+        font-size: 2.5rem;
+    }
+
+    .empty-jobs h4 {
+        color: #111b38;
+    }
+
+    .empty-jobs p {
+        color: #68718e;
+    }
+
+@media (max-width: 767px) {
+    .job-card {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .job-card-company {
+        flex: 0 0 75px;
+    }
+
+    .job-card-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+/* Page détail d'une offre */
+.job-details-page {
+    background: #f8fafc;
+    min-height: 70vh;
+}
+
+.job-back-link {
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.job-details-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.job-details-heading {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.job-details-title {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: #1f2937;
+}
+
+.job-details-company {
+    color: #64748b;
+}
+
+.job-details-badges {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    padding-top: 0.25rem;
+}
+
+    .job-details-badges .badge {
+        font-size: 0.9rem;
+        padding: 0.55rem 0.75rem;
+    }
+
+.job-details-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    overflow: hidden;
+}
+
+.job-details-section {
+    padding: 1.5rem;
+}
+
+    .job-details-section + .job-details-section {
+        border-top: 1px solid #e5e7eb;
+    }
+
+.job-details-section-title {
+    font-size: 1.15rem;
+    font-weight: 650;
+    color: #1f2937;
+    margin-bottom: 1rem;
+}
+
+.job-details-description {
+    color: #475569;
+    line-height: 1.75;
+    white-space: pre-line;
+    margin-bottom: 0;
+}
+
+.job-details-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.job-details-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+    .job-details-info > div {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+    }
+
+.job-details-info-label {
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.job-details-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1.25rem;
+}
+
+@media (max-width: 576px) {
+    .job-details-heading {
+        align-items: flex-start;
+    }
+
+    .job-details-info {
+        grid-template-columns: 1fr;
+    }
+
+    .job-details-section {
+        padding: 1.1rem;
+    }
+
+    .job-details-actions form,
+    .job-details-actions button {
+        width: 100%;
+    }
 }

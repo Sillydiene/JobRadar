@@ -69,18 +69,13 @@
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" href="#">
+                            <a asp-controller="Favorite" asp-action="Index" class="nav-link">
                                 <i class="fa-solid fa-heart"></i>
                                 Favoris
                             </a>
                         </li>
 
-                        <li class="nav-item">
-                            <a class="nav-link" href="#">
-                                <i class="fa-solid fa-file-lines"></i>
-                                Candidatures
-                            </a>
-                        </li>
+                        
 
                     </ul>
 
@@ -98,11 +93,9 @@
     </header>
 
     <!-- Contenu des pages -->
-    <div class="container mt-4">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
+    <main role="main" class="pb-3">
+        @RenderBody()
+    </main>
 
     <!-- Pied de page -->
     <footer class="border-top text-muted mt-5 py-3">

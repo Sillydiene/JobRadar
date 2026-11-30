@@ -1,0 +1,105 @@
+﻿@model IEnumerable<JobRadar.Models.JobOffer>
+
+@{
+    ViewData["Title"] = "Mes favoris";
+}
+
+<section class="jobs-page">
+    <div class="container py-4">
+        <div class="jobs-page-header mb-4">
+            <h1 class="mb-2">
+                <i class="fa-solid fa-heart me-2"></i>
+                Mes favoris
+            </h1>
+            <p class="text-muted mb-0">
+                Retrouvez ici les offres que vous avez enregistrées.
+            </p>
+        </div>
+
+        @if (Model == null || !Model.Any())
+        {
+            <div class="empty-jobs text-center">
+                <i class="fa-regular fa-heart fa-2x mb-3"></i>
+                <h2 class="h5">Aucun favori pour le moment</h2>
+                <p class="mb-3">
+                    Vous n'avez pas encore ajouté d'offres à vos favoris.
+                </p>
+                <a asp-controller="Job"
+                   asp-action="Index"
+                   class="btn btn-primary">
+                    Découvrir les offres
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="jobs-list">
+                @foreach (var job in Model)
+                {
+                    <article class="job-card">
+                        <div class="company-icon">
+                            <i class="fa-solid fa-building"></i>
+                        </div>
+
+                        <div class="job-card-content">
+                            <h2 class="h5 mb-1">@job.Title</h2>
+
+                            <div class="job-card-company">
+                                @job.CompanyName
+                            </div>
+
+                            <div class="job-card-details">
+                                <span>
+                                    <i class="fa-solid fa-location-dot me-1"></i>
+                                    @(job.Location ?? "Lieu non précisé")
+                                </span>
+
+                                <span>
+                                    <i class="fa-solid fa-briefcase me-1"></i>
+                                    @(job.ContractType ?? "Type de contrat non précisé")
+                                </span>
+
+                                <span>
+                                    <i class="fa-solid fa-calendar me-1"></i>
+                                    Publiée le @job.PublishedDate.ToString("dd/MM/yyyy")
+                                </span>
+
+                                <span>
+                                    <i class="fa-solid fa-money-bill-wave me-1"></i>
+                                    @if (job.Salary.HasValue)
+                                    {
+                                        @job.Salary.Value.ToString("N0") @:$
+                                    }
+                                    else
+                                    {
+                                        @:Salaire non précisé
+                                    }
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="job-card-actions">
+                            <a class="btn btn-primary"
+                               asp-controller="Job"
+                               asp-action="Details"
+                               asp-route-id="@job.Id">
+                                <i class="fa-solid fa-eye me-1"></i>
+                                Détails
+                            </a>
+
+                            <form asp-controller="Favorite"
+                                  asp-action="Remove"
+                                  asp-route-id="@job.Id"
+                                  method="post">
+                                <button type="submit" class="btn btn-outline-danger btn-favorite">
+                                    <i class="fa-solid fa-trash me-1"></i>
+                                    Retirer
+                                </button>
+                            </form>
+                        </div>
+                    </article>
+                }
+            </div>
+        }
+    </div>
+</section>
