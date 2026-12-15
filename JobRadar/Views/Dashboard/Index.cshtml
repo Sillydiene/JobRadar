@@ -1,0 +1,81 @@
+﻿@model JobRadar.ViewModels.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Tableau de bord";
+}
+
+<section class="dashboard-page">
+    <div class="container py-4">
+
+        <div class="mb-4">
+            <h1 class="fw-bold">
+                <i class="fa-solid fa-chart-line me-2"></i>
+                Tableau de bord
+            </h1>
+            <p class="text-muted">
+                Retrouvez un aperçu de votre activité sur JobRadar.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Offres consultées -->
+            <div class="col-md-6">
+                <div class="dashboard-card">
+                    <div class="dashboard-icon viewed-icon">
+                        <i class="fa-solid fa-eye"></i>
+                    </div>
+
+                    <div>
+                        <p class="dashboard-label">Offres consultées</p>
+                        <h2 class="dashboard-number">
+                            @Model.ViewedOffersCount
+                        </h2>
+                        <p class="text-muted mb-0">
+                            Offres différentes consultées
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Offres favorites -->
+            <div class="col-md-6">
+                <div class="dashboard-card">
+                    <div class="dashboard-icon favorite-icon">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+
+                    <div>
+                        <p class="dashboard-label">Offres favorites</p>
+                        <h2 class="dashboard-number">
+                            @Model.FavoriteOffersCount
+                        </h2>
+                        <p class="text-muted mb-0">
+                            Offres enregistrées
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="mt-4 d-flex flex-wrap gap-2">
+
+            <a asp-controller="Dashboard"
+               asp-action="ViewedOffers"
+               class="btn btn-outline-primary">
+                <i class="fa-solid fa-eye me-2"></i>
+                Mes offres consultées
+            </a>
+
+            <a asp-controller="Job"
+               asp-action="Index"
+               class="btn btn-primary">
+                <i class="fa-solid fa-magnifying-glass me-2"></i>
+                Explorer les offres
+            </a>
+
+        </div>
+
+    </div>
+</section>
