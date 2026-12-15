@@ -2,6 +2,7 @@
 using JobRadar.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Text.Json;
 
 namespace JobRadar.Controllers
 {
@@ -61,6 +62,25 @@ namespace JobRadar.Controllers
             if (job == null)
             {
                 return NotFound();
+            }
+
+            // Enregistrer l'offre comme consultée
+            const string viewedSessionKey = "ViewedOffers";
+
+            var viewedJson = HttpContext.Session.GetString(viewedSessionKey);
+
+            var viewedIds = string.IsNullOrEmpty(viewedJson)
+                ? new List<int>()
+                : JsonSerializer.Deserialize<List<int>>(viewedJson)
+                    ?? new List<int>();
+
+            if (!viewedIds.Contains(id))
+            {
+                viewedIds.Add(id);
+
+                HttpContext.Session.SetString(
+                    viewedSessionKey,
+                    JsonSerializer.Serialize(viewedIds));
             }
 
             return View(job);
