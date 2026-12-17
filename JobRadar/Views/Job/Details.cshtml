@@ -117,6 +117,16 @@
         </div>
 
         <div class="job-details-actions">
+            @if (!string.IsNullOrWhiteSpace(Model.OriginalUrl))
+            {
+                <a href="@Model.OriginalUrl"
+                   class="btn btn-primary"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <i class="fa-solid fa-arrow-up-right-from-square me-2"></i>
+                    Voir l'annonce d'origine
+                </a>
+            }
             <form asp-controller="Favorite"
                   asp-action="Add"
                   asp-route-id="@Model.Id"
