@@ -1,8 +1,8 @@
-﻿using JobRadar.Data;
-using JobRadar.Models;
+﻿using System.Security.Claims;
+using System.Text.Json;
+using JobRadar.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using System.Text.Json;
 
 namespace JobRadar.Controllers
 {
@@ -16,14 +16,15 @@ namespace JobRadar.Controllers
         }
 
         // Afficher les offres selon les critères de recherche
-        public async Task<IActionResult> Index(string? keyword, string? location)
+        public async Task<IActionResult> Index(
+            string? keyword, string? location, string? contractType,
+            decimal? minSalary, int? days, int? skillId)
         {
             var query = _context.JobOffers
                 .Include(j => j.JobOfferSkills)
                 .ThenInclude(js => js.Skill)
                 .AsQueryable();
 
-            // Filtrer par mot-clé : titre, entreprise ou description
             if (!string.IsNullOrWhiteSpace(keyword))
             {
                 keyword = keyword.Trim();
@@ -34,7 +35,6 @@ namespace JobRadar.Controllers
                     EF.Functions.Collate(j.Description, "Latin1_General_CI_AI").Contains(keyword));
             }
 
-            // Filtrer par ville
             if (!string.IsNullOrWhiteSpace(location))
             {
                 location = location.Trim();
@@ -43,6 +43,33 @@ namespace JobRadar.Controllers
                     j.Location != null &&
                     EF.Functions.Collate(j.Location, "Latin1_General_CI_AI").Contains(location));
             }
+
+            if (!string.IsNullOrWhiteSpace(contractType))
+                query = query.Where(j => j.ContractType == contractType);
+
+            if (minSalary.HasValue)
+                query = query.Where(j => j.Salary >= minSalary);
+
+            if (days is > 0 and <= 365)
+            {
+                var since = DateTime.Today.AddDays(-days.Value);
+                query = query.Where(j => j.PublishedDate >= since);
+            }
+
+            if (skillId.HasValue)
+                query = query.Where(j => j.JobOfferSkills.Any(s => s.SkillId == skillId));
+
+            // Remplir les listes déroulantes
+            ViewBag.ContractTypes = await _context.JobOffers
+                .Where(j => j.ContractType != null)
+                .Select(j => j.ContractType!)
+                .Distinct()
+                .OrderBy(c => c)
+                .ToListAsync();
+
+            ViewBag.Skills = await _context.Skills
+                .OrderBy(s => s.Name)
+                .ToListAsync();
 
             var jobs = await query
                 .OrderByDescending(j => j.PublishedDate)
@@ -60,27 +87,24 @@ namespace JobRadar.Controllers
                 .FirstOrDefaultAsync(j => j.Id == id);
 
             if (job == null)
-            {
                 return NotFound();
-            }
 
-            // Enregistrer l'offre comme consultée
-            const string viewedSessionKey = "ViewedOffers";
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-            var viewedJson = HttpContext.Session.GetString(viewedSessionKey);
-
-            var viewedIds = string.IsNullOrEmpty(viewedJson)
-                ? new List<int>()
-                : JsonSerializer.Deserialize<List<int>>(viewedJson)
-                    ?? new List<int>();
-
-            if (!viewedIds.Contains(id))
+            if (userId != null)
             {
-                viewedIds.Add(id);
+                var key = $"ViewedOffers_{userId}";
+                var json = HttpContext.Session.GetString(key);
 
-                HttpContext.Session.SetString(
-                    viewedSessionKey,
-                    JsonSerializer.Serialize(viewedIds));
+                var viewedIds = string.IsNullOrEmpty(json)
+                    ? new List<int>()
+                    : JsonSerializer.Deserialize<List<int>>(json) ?? new List<int>();
+
+                if (!viewedIds.Contains(id))
+                {
+                    viewedIds.Add(id);
+                    HttpContext.Session.SetString(key, JsonSerializer.Serialize(viewedIds));
+                }
             }
 
             return View(job);

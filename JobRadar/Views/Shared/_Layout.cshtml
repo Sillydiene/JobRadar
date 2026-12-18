@@ -1,5 +1,4 @@
-﻿
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="utf-8" />
@@ -33,7 +32,7 @@
             <div class="container">
 
                 <!-- Logo -->
-                <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">
+                <a class="navbar-brand fw-bold" asp-area="" asp-controller="Home" asp-action="Index">
                     <i class="fa-solid fa-satellite-dish"></i>
                     JobRadar
                 </a>
@@ -55,44 +54,44 @@
                     <ul class="navbar-nav me-auto">
 
                         <li class="nav-item">
-                            <a class="nav-link" asp-controller="Home" asp-action="Index">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">
                                 <i class="fa-solid fa-house"></i>
                                 Accueil
                             </a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" asp-controller="Job" asp-action="Index">
+                            <a class="nav-link" asp-area="" asp-controller="Job" asp-action="Index">
                                 <i class="fa-solid fa-briefcase"></i>
                                 Offres
                             </a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" asp-controller="Dashboard" asp-action="Index">
+                            <a class="nav-link" asp-area="" asp-controller="Dashboard" asp-action="Index">
                                 <i class="fa-solid fa-chart-line"></i>
                                 Tableau de bord
                             </a>
                         </li>
 
                         <li class="nav-item">
-                            <a asp-controller="Favorite" asp-action="Index" class="nav-link">
+                            <a class="nav-link" asp-area="" asp-controller="Favorite" asp-action="Index">
                                 <i class="fa-solid fa-heart"></i>
                                 Favoris
                             </a>
                         </li>
 
-                        
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Application" asp-action="Index">
+                                <i class="fa-solid fa-clipboard-list"></i>
+                                Candidatures
+                            </a>
+                        </li>
 
                     </ul>
 
-                    <!-- Bouton de connexion -->
-                    <div class="d-flex">
-                        <a class="btn btn-outline-light" href="#">
-                            <i class="fa-solid fa-user"></i>
-                            Connexion
-                        </a>
-                    </div>
+                    <!-- Inscription et connexion -->
+                    <partial name="_LoginPartial" />
 
                 </div>
             </div>

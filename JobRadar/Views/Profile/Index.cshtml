@@ -1,0 +1,83 @@
+﻿@model JobRadar.ViewModels.ProfileViewModel
+
+@{
+    ViewData["Title"] = "Mon profil";
+}
+
+<div class="container py-4">
+    <h1 class="mb-4">Mon profil</h1>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-success">@TempData["Message"]</div>
+    }
+
+    <form asp-action="Index" method="post">
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="FirstName" class="form-label"></label>
+            <input asp-for="FirstName" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label asp-for="LastName" class="form-label"></label>
+            <input asp-for="LastName" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label asp-for="Headline" class="form-label"></label>
+            <input asp-for="Headline" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label asp-for="Summary" class="form-label"></label>
+            <textarea asp-for="Summary" class="form-control"></textarea>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Education" class="form-label"></label>
+            <textarea asp-for="Education" class="form-control"></textarea>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Experience" class="form-label"></label>
+            <textarea asp-for="Experience" class="form-control"></textarea>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Certifications" class="form-label"></label>
+            <textarea asp-for="Certifications" class="form-control"></textarea>
+        </div>
+        <div class="mb-3">
+            <label asp-for="PreferredLocation" class="form-label"></label>
+            <input asp-for="PreferredLocation" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label asp-for="PreferredContractType" class="form-label"></label>
+            <input asp-for="PreferredContractType" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label asp-for="ExperienceLevel" class="form-label"></label>
+            <select asp-for="ExperienceLevel" class="form-select">
+                <option value="">Non précisé</option>
+                <option>Débutant</option>
+                <option>Intermédiaire</option>
+                <option>Senior</option>
+            </select>
+        </div>
+
+        <fieldset class="mb-3">
+            <legend class="h5">Compétences</legend>
+            @foreach (JobRadar.Models.Skill skill in ViewBag.Skills)
+            {
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" name="SkillIds"
+                           id="skill-@skill.Id" value="@skill.Id"
+                           checked="@Model.SkillIds.Contains(skill.Id)" />
+                    <label class="form-check-label" for="skill-@skill.Id">@skill.Name</label>
+                </div>
+            }
+        </fieldset>
+
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

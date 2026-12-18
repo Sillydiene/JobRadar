@@ -61,8 +61,8 @@
 
                 <p class="job-details-description">
                     @(string.IsNullOrWhiteSpace(Model.Description)
-                                        ? "Aucune description précisée."
-                                        : Model.Description)
+                        ? "Aucune description précisée."
+                        : Model.Description)
                 </p>
             </section>
 
@@ -108,8 +108,8 @@
                         <span class="job-details-info-label">Date limite</span>
                         <span>
                             @(Model.Deadline.HasValue
-                                                        ? Model.Deadline.Value.ToString("dd/MM/yyyy")
-                                                        : "Non précisée")
+                                ? Model.Deadline.Value.ToString("dd/MM/yyyy")
+                                : "Non précisée")
                         </span>
                     </div>
                 </div>
@@ -117,6 +117,27 @@
         </div>
 
         <div class="job-details-actions">
+            @if (!string.IsNullOrWhiteSpace(Model.OriginalUrl))
+            {
+                <a href="@Model.OriginalUrl"
+                   class="btn btn-primary"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <i class="fa-solid fa-arrow-up-right-from-square me-2"></i>
+                    Voir l'annonce d'origine
+                </a>
+            }
+
+            <form asp-controller="Application"
+                  asp-action="Apply"
+                  asp-route-id="@Model.Id"
+                  method="post">
+                <button type="submit" class="btn btn-success">
+                    <i class="fa-solid fa-clipboard-check me-2"></i>
+                    Suivre ma candidature
+                </button>
+            </form>
+
             <form asp-controller="Favorite"
                   asp-action="Add"
                   asp-route-id="@Model.Id"

@@ -17,37 +17,68 @@
         <div class="search-card jobs-search-card mb-4">
             <form asp-controller="Job" asp-action="Index" method="get">
                 <div class="row g-3 align-items-end">
-                    <div class="col-md-5">
+                    <div class="col-md-6">
                         <label for="keyword" class="form-label">Mot-clé</label>
-                        <div class="search-input">
-                            <i class="fa-solid fa-magnifying-glass"></i>
-                            <input id="keyword"
-                                   name="keyword"
-                                   type="text"
-                                   class="form-control"
-                                   value="@Context.Request.Query["keyword"]"
-                                   placeholder="Ex. Développeur, DevOps..." />
-                        </div>
+                        <input id="keyword" name="keyword" type="text" class="form-control"
+                               value="@Context.Request.Query["keyword"]"
+                               placeholder="Ex. Développeur, DevOps..." />
                     </div>
 
-                    <div class="col-md-5">
+                    <div class="col-md-6">
                         <label for="location" class="form-label">Ville ou région</label>
-                        <div class="search-input">
-                            <i class="fa-solid fa-location-dot"></i>
-                            <input id="location"
-                                   name="location"
-                                   type="text"
-                                   class="form-control"
-                                   value="@Context.Request.Query["location"]"
-                                   placeholder="Ex. Montréal..." />
-                        </div>
+                        <input id="location" name="location" type="text" class="form-control"
+                               value="@Context.Request.Query["location"]"
+                               placeholder="Ex. Montréal..." />
                     </div>
 
-                    <div class="col-md-2">
-                        <button type="submit" class="btn search-button w-100">
+                    <div class="col-md-3">
+                        <label for="contractType" class="form-label">Contrat</label>
+                        <select id="contractType" name="contractType" class="form-select">
+                            <option value="">Tous</option>
+                            @foreach (string type in ViewBag.ContractTypes)
+                            {
+                                <option value="@type"
+                                        selected="@(Context.Request.Query["contractType"] == type)">@type</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="minSalary" class="form-label">Salaire minimum</label>
+                        <input id="minSalary" name="minSalary" type="number" min="0" step="1000"
+                               class="form-control" value="@Context.Request.Query["minSalary"]" />
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="days" class="form-label">Publiée depuis</label>
+                        <select id="days" name="days" class="form-select">
+                            <option value="">Toutes les dates</option>
+                            @foreach (var d in new[] { 7, 30, 90 })
+                            {
+                                <option value="@d"
+                                        selected="@(Context.Request.Query["days"] == d.ToString())">@d jours</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="skillId" class="form-label">Compétence</label>
+                        <select id="skillId" name="skillId" class="form-select">
+                            <option value="">Toutes</option>
+                            @foreach (JobRadar.Models.Skill skill in ViewBag.Skills)
+                            {
+                                <option value="@skill.Id"
+                                        selected="@(Context.Request.Query["skillId"] == skill.Id.ToString())">@skill.Name</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-12">
+                        <button type="submit" class="btn search-button">
                             <i class="fa-solid fa-magnifying-glass me-2"></i>
                             Rechercher
                         </button>
+                        <a asp-controller="Job" asp-action="Index" class="btn btn-link">Réinitialiser</a>
                     </div>
                 </div>
             </form>
@@ -152,7 +183,7 @@
             <div class="empty-jobs">
                 <i class="fa-regular fa-folder-open"></i>
                 <h4>Aucune offre trouvée</h4>
-                <p>Essaie avec un autre mot-clé ou une autre ville.</p>
+                <p>Essaie avec d'autres critères.</p>
                 <a asp-controller="Job" asp-action="Index" class="btn btn-outline-primary">
                     Voir toutes les offres
                 </a>
