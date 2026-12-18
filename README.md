@@ -4,16 +4,20 @@ Application web de recherche d'offres d'emploi développée avec ASP.NET Core MV
 
 ## Fonctionnalités
 
-- Liste des offres avec recherche par mot-clé (titre, entreprise, description) et filtre par ville.
-- Page de détail d'une offre.
-- Favoris : ajouter, retirer et consulter ses offres favorites.
-- Comptes utilisateurs avec ASP.NET Core Identity.
-- Données de démonstration pour tester l'application.
+- **Offres** : liste avec recherche par mot-clé (titre, entreprise, description) et filtres par ville, type de contrat, salaire minimum, date de publication et compétence.
+- **Détail d'une offre** : description, compétences demandées et lien vers l'annonce d'origine.
+- **Comptes utilisateurs** : inscription, connexion et déconnexion avec ASP.NET Core Identity.
+- **Favoris** : ajouter, retirer et consulter ses offres favorites, enregistrées dans la base de données.
+- **Candidatures** : suivi par offre avec statut, date de candidature et notes personnelles.
+- **Profil professionnel** : identité, formations, expériences, certifications, préférences de recherche et compétences.
+- **Tableau de bord** : nombre d'offres consultées et d'offres favorites, avec la liste des offres consultées.
+- **Données de démonstration** pour tester l'application.
 
-## En cours de développement
+## Limites connues
 
-- Profil professionnel et compétences.
-- Suivi des candidatures et tableau de bord.
+- Les offres sont des données fictives : il n'y a pas encore d'importation automatique depuis des sites d'emploi.
+- Les offres consultées sont conservées dans la session et sont perdues à son expiration.
+- Les statuts des candidatures sont mis à jour manuellement par l'utilisateur.
 
 ## Technologies
 
@@ -21,15 +25,21 @@ Application web de recherche d'offres d'emploi développée avec ASP.NET Core MV
 - ASP.NET Core MVC
 - Entity Framework Core avec SQL Server (LocalDB)
 - ASP.NET Core Identity
+- Bootstrap 5, Font Awesome
 
 ## Lancer le projet
 
-1. Ouvrir la solution dans Visual Studio.
-2. Créer la base de données avec les migrations : dotnet ef database update
+1. Ouvrir `JobRadar.slnx` dans Visual Studio.
+2. Créer la base de données avec les migrations : `dotnet ef database update`
 3. Optionnel, pour créer un compte administrateur, définir ses identifiants dans les secrets de l'utilisateur :
-   dotnet user-secrets set "AdminAccount:Email" "votre@courriel.com"
-   dotnet user-secrets set "AdminAccount:Password" "votre-mot-de-passe"
+   `dotnet user-secrets set "AdminAccount:Email" "votre@courriel.com"`
+   `dotnet user-secrets set "AdminAccount:Password" "votre-mot-de-passe"`
 4. Lancer le projet avec F5.
+
+## Équipe
+
+- Wilfried Tamba Soh : base de données, authentification, profil, candidatures et favoris.
+- El Hadji : interface, pages et expérience utilisateur.
 
 ## Auteur
 
