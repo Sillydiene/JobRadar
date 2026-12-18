@@ -43,4 +43,4 @@ Application web de recherche d'offres d'emploi développée avec ASP.NET Core MV
 
 ## Auteur
 
-Wilfried Tamba Soh, étudiant en développement web au Collège LaSalle.
+Wilfried alan Tamba Soh, El Hadji Silly Diène , étudiant en développement web au Collège LaSalle.
