@@ -1,34 +1,31 @@
-﻿using JobRadar.Data;
+﻿using System.Security.Claims;
+using JobRadar.Data;
 using JobRadar.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using System.Text.Json;
 
 namespace JobRadar.Controllers
 {
+    [Authorize]
     public class FavoriteController : Controller
     {
         private readonly ApplicationDbContext _context;
-        private const string FavoritesSessionKey = "Favorites";
 
         public FavoriteController(ApplicationDbContext context)
         {
             _context = context;
         }
 
-        // Afficher les offres favorites
+        private string UserId => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+
         public async Task<IActionResult> Index()
         {
-            var favoritesJson = HttpContext.Session.GetString(FavoritesSessionKey);
-
-            var favoriteIds = string.IsNullOrEmpty(favoritesJson)
-                ? new List<int>()
-                : JsonSerializer.Deserialize<List<int>>(favoritesJson) ?? new List<int>();
-
             var jobs = await _context.JobOffers
                 .Include(j => j.JobOfferSkills)
                 .ThenInclude(js => js.Skill)
-                .Where(j => favoriteIds.Contains(j.Id))
+                .Where(j => _context.Favorites.Any(f =>
+                    f.UserId == UserId && f.JobOfferId == j.Id))
                 .ToListAsync();
 
             return View(jobs);
@@ -36,41 +33,42 @@ namespace JobRadar.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Add(int id)
+        public async Task<IActionResult> Add(int id)
         {
-            var favoritesJson = HttpContext.Session.GetString(FavoritesSessionKey);
+            if (!await _context.JobOffers.AnyAsync(j => j.Id == id))
+                return NotFound();
 
-            var favoriteIds = string.IsNullOrEmpty(favoritesJson)
-                ? new List<int>()
-                : JsonSerializer.Deserialize<List<int>>(favoritesJson) ?? new List<int>();
+            var exists = await _context.Favorites
+                .AnyAsync(f => f.UserId == UserId && f.JobOfferId == id);
 
-            if (!favoriteIds.Contains(id))
+            if (!exists)
             {
-                favoriteIds.Add(id);
+                _context.Favorites.Add(new Favorite { UserId = UserId, JobOfferId = id });
+                await _context.SaveChangesAsync();
             }
 
-            HttpContext.Session.SetString(
-                FavoritesSessionKey,
-                JsonSerializer.Serialize(favoriteIds));
+            return RedirectToAction(nameof(Index));
+        }
 
-            return RedirectToAction("Index", "Favorite");
+        // Retour après la connexion : on revient à la page de l'offre
+        [HttpGet, ActionName("Add")]
+        public IActionResult AddAfterLogin(int id)
+        {
+            return RedirectToAction("Details", "Job", new { id });
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Remove(int id)
+        public async Task<IActionResult> Remove(int id)
         {
-            var favoritesJson = HttpContext.Session.GetString(FavoritesSessionKey);
+            var favorite = await _context.Favorites
+                .FirstOrDefaultAsync(f => f.UserId == UserId && f.JobOfferId == id);
 
-            var favoriteIds = string.IsNullOrEmpty(favoritesJson)
-                ? new List<int>()
-                : JsonSerializer.Deserialize<List<int>>(favoritesJson) ?? new List<int>();
-
-            favoriteIds.Remove(id);
-
-            HttpContext.Session.SetString(
-                FavoritesSessionKey,
-                JsonSerializer.Serialize(favoriteIds));
+            if (favorite != null)
+            {
+                _context.Favorites.Remove(favorite);
+                await _context.SaveChangesAsync();
+            }
 
             return RedirectToAction(nameof(Index));
         }

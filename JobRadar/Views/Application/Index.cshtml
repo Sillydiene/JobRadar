@@ -1,0 +1,57 @@
+﻿@model IEnumerable<JobRadar.Models.ApplicationTracking>
+@using JobRadar.Models
+
+@{
+    ViewData["Title"] = "Mes candidatures";
+    var statuses = Html.GetEnumSelectList<ApplicationStatus>().ToList();
+}
+
+<div class="container py-4">
+    <h1 class="mb-4">Mes candidatures</h1>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-info">@TempData["Message"]</div>
+    }
+
+    @if (!Model.Any())
+    {
+        <p>Aucune candidature suivie pour le moment.</p>
+        <a asp-controller="Job" asp-action="Index" class="btn btn-primary">Voir les offres</a>
+    }
+
+    @foreach (var item in Model)
+    {
+        <div class="card mb-3">
+            <div class="card-body">
+                <h2 class="h5">@item.JobOffer?.Title</h2>
+                <p class="text-muted">@item.JobOffer?.CompanyName</p>
+
+                <form asp-action="Update" asp-route-id="@item.Id" method="post" class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Statut</label>
+                        <select name="status" class="form-select">
+                            @foreach (var s in statuses)
+                            {
+                                <option value="@s.Value"
+                                        selected="@(s.Value == ((int)item.Status).ToString())">@s.Text</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Date de candidature</label>
+                        <input type="date" name="applicationDate" class="form-control"
+                               value="@item.ApplicationDate?.ToString("yyyy-MM-dd")" />
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Notes</label>
+                        <textarea name="notes" class="form-control" rows="3" maxlength="2000">@item.Notes</textarea>
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-primary">Enregistrer</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    }
+</div>

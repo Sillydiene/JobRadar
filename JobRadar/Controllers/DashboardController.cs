@@ -1,16 +1,20 @@
-﻿using JobRadar.Data;
+﻿using System.Security.Claims;
+using System.Text.Json;
+using JobRadar.Data;
 using JobRadar.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using System.Text.Json;
+using Microsoft.AspNetCore.Authorization;
+
 
 namespace JobRadar.Controllers
 {
+
+    [Authorize]
     public class DashboardController : Controller
     {
         private readonly ApplicationDbContext _context;
 
-        private const string FavoritesSessionKey = "Favorites";
         private const string ViewedOffersSessionKey = "ViewedOffers";
 
         public DashboardController(ApplicationDbContext context)
@@ -20,40 +24,22 @@ namespace JobRadar.Controllers
 
         public async Task<IActionResult> Index()
         {
-            // Récupérer les offres consultées
-            var viewedJson = HttpContext.Session.GetString(ViewedOffersSessionKey);
-
-            var viewedIds = string.IsNullOrEmpty(viewedJson)
-                ? new List<int>()
-                : JsonSerializer.Deserialize<List<int>>(viewedJson)
-                    ?? new List<int>();
-
-            // Récupérer les favoris
-            var favoritesJson = HttpContext.Session.GetString(FavoritesSessionKey);
-
-            var favoriteIds = string.IsNullOrEmpty(favoritesJson)
-                ? new List<int>()
-                : JsonSerializer.Deserialize<List<int>>(favoritesJson)
-                    ?? new List<int>();
+            // Compter les favoris de l'utilisateur connecté
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
             var viewModel = new DashboardViewModel
             {
-                ViewedOffersCount = viewedIds.Count,
-                FavoriteOffersCount = favoriteIds.Count
+                ViewedOffersCount = GetViewedIds().Count,
+                FavoriteOffersCount = await _context.Favorites
+                    .CountAsync(f => f.UserId == userId)
             };
 
             return View(viewModel);
         }
+
         public async Task<IActionResult> ViewedOffers()
         {
-            const string ViewedOffersSessionKey = "ViewedOffers";
-
-            var viewedJson = HttpContext.Session.GetString(ViewedOffersSessionKey);
-
-            var viewedIds = string.IsNullOrEmpty(viewedJson)
-                ? new List<int>()
-                : JsonSerializer.Deserialize<List<int>>(viewedJson)
-                    ?? new List<int>();
+            var viewedIds = GetViewedIds();
 
             var offers = await _context.JobOffers
                 .Where(j => viewedIds.Contains(j.Id))
@@ -65,6 +51,17 @@ namespace JobRadar.Controllers
             };
 
             return View(viewModel);
+        }
+
+        // Lire les offres consultées dans la session
+        private List<int> GetViewedIds()
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var json = HttpContext.Session.GetString($"{ViewedOffersSessionKey}_{userId}");
+
+            return string.IsNullOrEmpty(json)
+                ? new List<int>()
+                : JsonSerializer.Deserialize<List<int>>(json) ?? new List<int>();
         }
     }
 }
